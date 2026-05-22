@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Ejercicios Prolog - Lucas Nahuel Llanes</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', 'Calibri', 'Arial', sans-serif;
+            background-color: #e6e9ef;
+            padding: 40px 20px;
+        }
+
+        .document {
+            max-width: 1100px;
+            margin: 0 auto;
+            background: white;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.2);
+            border-radius: 4px;
+            overflow: hidden;
+            padding: 50px 60px;
+        }
+
+        /* Estilos para impresión / PDF */
+        @media print {
+            body {
+                background: white;
+                padding: 0;
+                margin: 0;
+            }
+            .document {
+                max-width: 100%;
+                padding: 1.5cm;
+                box-shadow: none;
+                border-radius: 0;
+            }
+            .page-break {
+                page-break-before: always;
+            }
+            h2, h3 {
+                page-break-after: avoid;
+            }
+            table {
+                page-break-inside: avoid;
+            }
+        }
+
+        h1 {
+            font-size: 26px;
+            color: #1e3c5c;
+            text-align: center;
+            border-bottom: 3px solid #1e3c5c;
+            padding-bottom: 12px;
+            margin-bottom: 25px;
+        }
+
+        .titulo-tp {
+            font-size: 22px;
+            font-weight: bold;
+            margin-top: 30px;
+            margin-bottom: 10px;
+            color: #2c3e66;
+            background: #f0f3f8;
+            padding: 8px 12px;
+            border-left: 5px solid #2c3e66;
+        }
+
+        .datos {
+            background: #f8f9fc;
+            padding: 18px 22px;
+            margin: 20px 0;
+            border-radius: 12px;
+            border: 1px solid #ccc;
+            font-size: 15px;
+            line-height: 1.6;
+        }
+
+        .datos p {
+            margin: 6px 0;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+            font-size: 14px;
+        }
+
+        th, td {
+            border: 1px solid #333;
+            padding: 8px 10px;
+            vertical-align: top;
+            text-align: center;
+        }
+
+        th {
+            background-color: #e2e6ef;
+            font-weight: 600;
+        }
+
+        .code-block {
+            background: #f4f4f4;
+            border-left: 4px solid #2c3e66;
+            padding: 14px 20px;
+            font-family: 'Courier New', monospace;
+            font-size: 13px;
+            margin: 15px 0;
+            white-space: pre-wrap;
+            border-radius: 6px;
+        }
+
+        .consulta {
+            font-family: monospace;
+            font-weight: bold;
+            color: #004080;
+        }
+
+        hr {
+            margin: 25px 0;
+            border-color: #ccc;
+        }
+
+        footer {
+            text-align: center;
+            margin-top: 40px;
+            font-size: 12px;
+            color: #555;
+            border-top: 1px solid #ccc;
+            padding-top: 15px;
+        }
+    </style>
+</head>
+<body>
+<div class="document">
+    <h1>TRABAJO PRÁCTICO: EJERCICIOS PROLOG</h1>
+    <p style="text-align:center; font-size:16px;">Técnicas de Procesamiento del Lenguaje Natural</p>
+
+    <div class="datos">
+        <p><strong>Docente:</strong> Scudero, Yanina Ximena</p>
+        <p><strong>Alumno:</strong> Lucas Nahuel Llanes</p>
+        <p><strong>Carrera:</strong> Tecnicatura en Ciencia de Datos e Inteligencia Artificial</p>
+        <p><strong>Institución:</strong> INSTITUTO SUPERIOR DE FORMACIÓN TÉCNICA Nº 197</p>
+        <p><strong>Año:</strong> 2025</p>
+    </div>
+
+    <!-- EJERCICIO 1.1 -->
+    <div class="titulo-tp">Ejercicio 1.1</div>
+    <p><strong>¿Cuáles de las siguientes secuencias son átomos, variables o ninguno?</strong></p>
+    <table>
+        <thead>
+            <tr><th>Secuencia</th><th>Átomos</th><th>Variables</th><th>Ninguno</th></tr>
+        </thead>
+        <tbody>
+            <tr><td>1. Vincent</td><td>X</td><td></td><td></td></tr>
+            <tr><td>2. Masaje de pies</td><td></td><td></td><td>X</td></tr>
+            <tr><td>3. variable23</td><td>X</td><td></td><td></td></tr>
+            <tr><td>4. Variable2000</td><td></td><td>X</td><td></td></tr>
+            <tr><td>5. big_kahuna_burger</td><td>X</td><td></td><td></td></tr>
+            <tr><td>6. 'Gran hamburguesa kahuna'</td><td>X</td><td></td><td></td></tr>
+            <tr><td>7. Hamburguesa Kahuna Grande</td><td></td><td></td><td>X</td></tr>
+            <tr><td>8. 'Jules'</td><td>X</td><td></td><td></td></tr>
+            <tr><td>9. _Jules</td><td></td><td>X</td><td></td></tr>
+            <tr><td>10. ' _Jules'</td><td>X</td><td></td><td></td></tr>
+        </tbody>
+    </table>
+
+    <!-- EJERCICIO 1.2 -->
+    <div class="titulo-tp">Ejercicio 1.2</div>
+    <p><strong>Átomos, variables, términos complejos, funtor y aridad:</strong></p>
+    <table>
+        <thead><tr><th></th><th>Átomos</th><th>Variables</th><th>Término complejo</th><th>Ninguno</th><th>Funtor</th><th>Aridad</th></tr></thead>
+        <tbody>
+            <tr><td>1. amores(Vincent, mia)</td><td></td><td></td><td>X</td><td></td><td>amores</td><td>2</td></tr>
+            <tr><td>2. 'amores(Vincent, mia)'</td><td>X</td><td></td><td></td><td></td><td></td><td></td></tr>
+            <tr><td>3. Butch(boxeador)</td><td></td><td></td><td>X</td><td></td><td>Butch</td><td>1</td></tr>
+            <tr><td>4. boxeador(Butch)</td><td></td><td></td><td>X</td><td></td><td>boxeador</td><td>1</td></tr>
+            <tr><td>5. y(grande(hamburguesa), kahuna(hamburguesa))</td><td></td><td></td><td>X</td><td></td><td>y</td><td>2</td></tr>
+            <tr><td>6. y(grande(X), kahuna(X))</td><td></td><td></td><td>X</td><td></td><td>y</td><td>2</td></tr>
+            <tr><td>7. _and(grande(X), kahuna(X))</td><td></td><td>X</td><td></td><td></td><td></td><td></td></tr>
+            <tr><td>8. (Butch mata a Vincent)</td><td></td><td></td><td></td><td>X</td><td></td><td></td></tr>
+            <tr><td>9. mata(Butch Vincent)</td><td></td><td></td><td></td><td>X</td><td></td><td></td></tr>
+            <tr><td>10. mata(Butch, Vincent)</td><td></td><td></td><td>X</td><td></td><td>mata</td><td>2</td></tr>
+        </tbody>
+    </table>
+
+    <!-- EJERCICIO 1.3 -->
+    <div class="titulo-tp">Ejercicio 1.3</div>
+    <p><strong>Base de conocimientos:</strong></p>
+    <div class="code-block">
+        woman(vincent).<br>
+        woman(mia).<br>
+        man(jules).<br>
+        person(X) :- man(X); woman(X).<br>
+        loves(X,Y) :- father(X,Y).<br>
+        father(Y,Z) :- man(Y), son(Z,Y).<br>
+        father(Y,Z) :- man(Y), daughter(Z,Y).
+    </div>
+    <p><strong>Cantidad de hechos:</strong> 3 &nbsp;|&nbsp; <strong>Cantidad de reglas:</strong> 4 &nbsp;|&nbsp; <strong>Cláusulas totales:</strong> 7</p>
+    <p><strong>Predicados:</strong> woman/1, man/1, person/1, loves/2, father/2, son/2, daughter/2</p>
+    <table>
+        <thead><tr><th>Regla</th><th>Encabezado</th><th>Objetivos</th></tr></thead>
+        <tbody>
+            <tr><td>1</td><td>person(X)</td><td>man(X) ; woman(X)</td></tr>
+            <tr><td>2</td><td>loves(X,Y)</td><td>father(X,Y)</td></tr>
+            <tr><td>3</td><td>father(Y,Z)</td><td>man(Y), son(Z,Y)</td></tr>
+            <tr><td>4</td><td>father(Y,Z)</td><td>man(Y), daughter(Z,Y)</td></tr>
+        </tbody>
+    </table>
+
+    <!-- EJERCICIO 1.4 -->
+    <div class="titulo-tp">Ejercicio 1.4</div>
+    <p><strong>Representación en Prolog de las afirmaciones:</strong></p>
+    <div class="code-block">
+        % Hechos<br>
+        asesino(butch).<br>
+        muerto(zed).<br>
+        casados(mia, marsellus).<br>
+        buenBailarin(vincent).      % ejemplo necesario para la regla 5<br>
+        masajePies(vincent, mia).   % ejemplo para regla 4<br>
+        esNutritivo(ensalada).<br>
+        esSabroso(hamburguesa).<br>
+        <br>
+        % Reglas<br>
+        mata(marsellus, X) :- masajePies(X, mia).<br>
+        ama(mia, X) :- buenBailarin(X).<br>
+        come(jules, X) :- esNutritivo(X); esSabroso(X).
+    </div>
+
+    <!-- EJERCICIO 1.5 -->
+    <div class="titulo-tp">Ejercicio 1.5</div>
+    <p><strong>Base de conocimientos:</strong></p>
+    <div class="code-block">
+        wizard(ron).<br>
+        hasWand(harry).<br>
+        quidditchPlayer(harry).<br>
+        wizard(X) :- hasBroom(X), hasWand(X).<br>
+        hasBroom(X) :- quidditchPlayer(X).
+    </div>
+    <table>
+        <thead><tr><th>Consulta</th><th>Respuesta de Prolog</th></tr></thead>
+        <tbody>
+            <tr><td class="consulta">wizard(ron).</td><td>true</td></tr>
+            <tr><td class="consulta">wizard(ron).</td><td>true (ídem)</td></tr>
+            <tr><td class="consulta">wizard(hermione).</td><td>false</td></tr>
+            <tr><td class="consulta">wizard(hermione).</td><td>false</td></tr>
+            <tr><td class="consulta">wizard(harry).</td><td>true</td></tr>
+            <tr><td class="consulta">wizard(Y).</td><td>Y = ron ; Y = harry</td></tr>
+            <tr><td class="consulta">wizard(Y).</td><td>Y = ron ; Y = harry</td></tr>
+        </tbody>
+    </table>
+
+    <footer>
+        Lucas Nahuel Llanes – Trabajo práctico resuelto – Prolog
+    </footer>
+</div>
+</body>
+</html>
